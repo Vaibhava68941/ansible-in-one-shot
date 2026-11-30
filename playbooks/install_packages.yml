@@ -1,0 +1,28 @@
+
+- name: Install Packages
+  hosts: servers
+  become: yes
+
+  vars:
+    packages_to_install: 
+      - tree
+      - zip
+      - unzip
+      - jq
+      - wget 
+      - apache2           
+
+  tasks: 
+    - name: Install Package
+      apt:  
+        name: "{{ item }}"  
+        state: present 
+        update_cache: yes 
+      loop: "{{ packages_to_install }}"   
+      
+    - name: Show Message     
+      debug:   
+        msg: "installing {{ item }}"  
+      loop: "{{ packages_to_install }}"
+
+  
