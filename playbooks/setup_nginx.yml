@@ -23,6 +23,15 @@
         name: nginx
         enabled: true
 
+    - name: check nginx service status
+      command: systemctl status nginx
+      changed_when: false
+      register: nginx_status
+
+    - name: Print services
+      debug:
+        msg: "{{ nginx_status.stdout_lines[:5] }}"
+
 
 
 
